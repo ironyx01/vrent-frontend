@@ -1,8 +1,8 @@
 import axios from 'axios'
-import { token } from './auth'
+import { token, logout } from './auth'
 
 const api = axios.create({
-  baseURL: 'http://127.0.0.1:8000/api/',
+  baseURL: import.meta.env.VITE_API_URL,
 })
 
 api.interceptors.request.use((config) => {
@@ -11,5 +11,15 @@ api.interceptors.request.use((config) => {
   }
   return config
 })
+
+api.interceptors.response.use(
+  (response) => response,
+  (error) => {
+    if (error.response && error.response.status === 401) {
+      logout()
+    }
+    return Promise.reject(error)
+  }
+)
 
 export default api
