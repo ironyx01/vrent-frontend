@@ -51,6 +51,14 @@ defineExpose({ chargerLocataires })
 
     <div v-else v-for="locataire in locataires" :key="locataire.id" style="margin-left: 16px; border-left: 2px solid #ddd; padding-left: 12px; margin-top: 8px;">
       <strong>{{ locataire.nom }}</strong> — entré le {{ locataire.date_entree }}
+
+      <div v-if="locataire.email || locataire.telephone">
+        Contact : {{ locataire.email }} {{ locataire.telephone }}
+      </div>
+      <div v-if="locataire.garant_nom">
+        Garant : {{ locataire.garant_nom }} — {{ locataire.garant_email }} {{ locataire.garant_telephone }}
+      </div>
+
       <button @click="supprimerLocataire(locataire.id)">Supprimer le locataire</button>
 
       <h5>Paiements</h5>
