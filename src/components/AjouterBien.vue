@@ -34,29 +34,36 @@ async function handleSubmit() {
 </script>
 
 <template>
-  <form @submit.prevent="handleSubmit">
-    <h3>Ajouter un bien</h3>
-    <div>
-      <label>Adresse</label>
+  <form @submit.prevent="handleSubmit" class="form-stack">
+    <label>Adresse
       <input v-model="adresse" type="text" required />
-    </div>
-    <div>
-      <label>Code postal</label>
+    </label>
+    <label>Code postal
       <input v-model="codePostal" type="text" required />
-    </div>
-    <div>
-      <label>Ville</label>
+    </label>
+    <label>Ville
       <input v-model="ville" type="text" required />
-    </div>
-    <div>
-      <label>Informations supplémentaires</label>
-      <textarea v-model="informationsSupplementaires"></textarea>
-    </div>
-    <div>
-      <label>Loyer mensuel (€)</label>
+    </label>
+    <label>Loyer mensuel (€)
       <input v-model="loyerMensuel" type="number" step="0.01" required />
-    </div>
-    <button type="submit">Ajouter</button>
-    <p v-if="erreur">{{ erreur }}</p>
+    </label>
+    <label>Informations supplémentaires
+      <textarea v-model="informationsSupplementaires" class="fixed-textarea"></textarea>
+    </label>
+
+    <button type="submit" class="btn-primary">Ajouter le bien</button>
+    <p v-if="erreur" class="error-text">{{ erreur }}</p>
   </form>
 </template>
+
+<style scoped>
+.form-stack { display: flex; flex-direction: column; gap: 14px; max-width: 360px; margin: 0 auto; }
+.form-stack label { display: flex; flex-direction: column; gap: 4px; font-size: 13px; color: var(--text-muted); font-weight: 500; }
+.fixed-textarea {
+  height: 90px;
+  resize: none;
+  overflow-y: auto;
+}
+.btn-primary { background: var(--primary); color: white; padding: 10px; border-radius: 8px; font-weight: 600; margin-top: 4px; border: none; }
+.error-text { color: var(--danger); font-size: 13px; margin: 0; }
+</style>
